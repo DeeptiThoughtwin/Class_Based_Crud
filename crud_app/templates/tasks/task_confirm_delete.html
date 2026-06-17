@@ -1,0 +1,12 @@
+{% extends 'tasks/base.html' %}
+
+
+
+
+{% block content %}
+<h2>Task is Deleted..</h2>
+
+<a href="{% url 'task_create' %}">Add New Task</a>
+<a href="{% url 'task_list' %}">Cancel</a>
+
+ {% endblock %}

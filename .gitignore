@@ -1,0 +1,4 @@
+Venv/
+db.sqlite3
+__pycache__
+migrations

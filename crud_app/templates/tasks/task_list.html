@@ -1,0 +1,22 @@
+{% extends 'tasks/base.html' %}
+
+
+
+
+{% block content %}
+<h2>Task Manager</h2>
+<a href="{% url 'task_create' %}">Add New Task</a>
+<ul>
+    {% for task in tasks %}
+        <li>
+            <strong>{{ task.title }}</strong> - {% if task.completed %}Done{% else %}Pending{% endif %}
+            <br>{{ task.description }}
+            <br>
+            <a href="{% url 'task_update' task.pk %}">Edit</a> | 
+            <a href="{% url 'task_delete' task.pk %}">Delete</a>
+        </li>
+    {% empty %}
+        <li>No tasks found.</li>
+    {% endfor %}
+</ul>
+ {% endblock %}
